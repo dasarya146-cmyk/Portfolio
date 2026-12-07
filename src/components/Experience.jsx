@@ -3,7 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { GraduationCap, Award, Briefcase, ExternalLink, Calendar, MapPin } from 'lucide-react';
 import { education, certifications, experience } from '../data/experience';
 
-function TimelineDot({ color = '#FF3030' }) {
+function TimelineDot() {
   return (
     <div className="relative flex-shrink-0 mt-1">
       <div className="w-3 h-3 rounded-full border-2 border-[#FF3030] bg-[#080808]" />
@@ -212,62 +212,33 @@ export default function Experience() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-16">
           {/* Timeline */}
           <div>
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#555] uppercase mb-8 flex items-center gap-3">
-              <span className="text-[#FF3030]">◆</span> Education & Experience
+              <span className="text-[#FF3030]">◆</span> Experience & Education
             </h3>
 
-            {education.map((item, i) => (
-              <EducationCard key={item.id} item={item} index={i} inView={inView} />
+            {experience.map((item, i) => (
+              <ExperienceCard key={item.id} item={item} index={i} inView={inView} />
             ))}
 
-            {experience.length > 0 ? (
-              experience.map((item, i) => (
-                <ExperienceCard key={item.id} item={item} index={i} inView={inView} />
-              ))
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.7, delay: 0.3 }}
-                className="flex gap-6"
-              >
-                <div className="flex flex-col items-center">
-                  <div className="w-3 h-3 rounded-full border-2 border-[#333] bg-[#080808]" />
-                </div>
-                <div className="flex-1 pb-4">
-                  <div className="bg-[#0d0d0d] border border-dashed border-[#292929] p-5">
-                    <p className="font-mono text-xs text-[#444] tracking-wide">
-                      Internship / work experience will appear here when available.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            )}
+            {education.map((item, i) => (
+              <EducationCard key={item.id} item={item} index={i + experience.length} inView={inView} />
+            ))}
           </div>
 
           {/* Certifications */}
           <div ref={certsRef}>
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#555] uppercase mb-8 flex items-center gap-3">
-              <span className="text-[#FF3030]">◆</span> Certifications
+              <span className="text-[#FF3030]">◆</span> Certifications ({certifications.length})
             </h3>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
               {certifications.map((cert, i) => (
                 <CertCard key={cert.id} cert={cert} index={i} inView={certsInView} />
               ))}
             </div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={certsInView ? { opacity: 1 } : {}}
-              transition={{ delay: 0.8 }}
-              className="mt-6 font-mono text-[10px] text-[#333] tracking-wide"
-            >
-              Certificates are listed as earned. Issuer details and credential IDs can be added when verified.
-            </motion.p>
           </div>
         </div>
       </div>

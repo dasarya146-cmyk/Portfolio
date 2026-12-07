@@ -1,14 +1,20 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Mail, Send, ArrowUpRight, MessageSquare, AlertCircle, CheckCircle } from 'lucide-react';
+import { Mail, Phone, Send, ArrowUpRight, MessageSquare, MessageCircle, CheckCircle } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { personal } from '../data/personal';
 
+const whatsappNumber = personal.phone.replace(/\D/g, '');
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi Aryasmruti, I visited your portfolio and would like to connect!")}`;
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(personal.socials.email)}`;
+
 const socials = [
-  { icon: GithubIcon, label: 'GitHub', href: personal.socials.github, handle: '@aryasmruti' },
-  { icon: LinkedinIcon, label: 'LinkedIn', href: personal.socials.linkedin, handle: 'aryasmruti' },
-  { icon: InstagramIcon, label: 'Instagram', href: personal.socials.instagram, handle: '@aryasmruti' },
-  { icon: Mail, label: 'Email', href: `mailto:${personal.socials.email}`, handle: personal.socials.email },
+  { icon: MessageCircle, label: 'WhatsApp', href: whatsappUrl, handle: personal.phone },
+  { icon: Mail, label: 'Gmail', href: gmailComposeUrl, handle: personal.socials.email },
+  { icon: Phone, label: 'Call', href: `tel:${personal.phone.replace(/\s+/g, '')}`, handle: personal.phone },
+  { icon: LinkedinIcon, label: 'LinkedIn', href: personal.socials.linkedin, handle: 'arya-das-b1781a2b0' },
+  { icon: GithubIcon, label: 'GitHub', href: personal.socials.github, handle: '@dasarya146-cmyk' },
+  { icon: InstagramIcon, label: 'Instagram', href: personal.socials.instagram, handle: '@mrperfect.005' },
 ];
 
 function FormField({ label, id, ...props }) {
@@ -29,24 +35,25 @@ export default function Contact() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [sent, setSent] = useState(false);
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus('sending');
-    
-    // NOTE: To make this form functional, configure EmailJS or a backend endpoint.
-    // See README.md for setup instructions.
-    // For now it shows a placeholder response.
-    
-    setTimeout(() => {
-      // Simulate response — replace with real EmailJS / API call
-      setStatus('note');
-    }, 1500);
+    const subject = encodeURIComponent(form.subject);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+    );
+    window.open(
+      `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(personal.socials.email)}&su=${subject}&body=${body}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
   };
 
   return (
@@ -93,7 +100,7 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-6 font-grotesk text-[1rem] text-[#666] max-w-xl leading-relaxed"
           >
-            Have an interesting idea, collaboration opportunity or technical challenge? Let's connect.
+            Have an interesting idea, collaboration opportunity or technical challenge? Reach out directly via WhatsApp, Gmail, or the message composer below.
           </motion.p>
         </motion.div>
 
@@ -104,12 +111,26 @@ export default function Contact() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            {/* Form note */}
-            <div className="flex items-start gap-3 p-4 bg-[#111111] border border-[#292929] mb-6">
-              <AlertCircle size={14} className="text-[#f59e0b] flex-shrink-0 mt-0.5" />
-              <p className="font-mono text-[10px] text-[#555] tracking-wide leading-relaxed">
-                Contact form integration requires setup. See README.md for EmailJS configuration instructions. The form UI is fully built and ready.
-              </p>
+            {/* Quick direct action buttons */}
+            <div className="flex flex-wrap gap-3 mb-7">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary text-xs py-2.5 px-5"
+              >
+                <MessageCircle size={15} />
+                Chat on WhatsApp
+              </a>
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary text-xs py-2.5 px-5"
+              >
+                <Mail size={15} />
+                Email via Gmail
+              </a>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -161,36 +182,14 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={status === 'sending' || status === 'success'}
-                className={`btn-primary w-full justify-center ${
-                  status === 'sending' ? 'opacity-70 cursor-not-allowed' : ''
-                }`}
+                className="btn-primary w-full justify-center"
               >
-                {status === 'sending' ? (
-                  <>Sending...</>
-                ) : status === 'success' ? (
-                  <><CheckCircle size={16} /> Message Sent</>
+                {sent ? (
+                  <><CheckCircle size={16} /> Opened in Gmail</>
                 ) : (
-                  <><Send size={16} /> Send Message</>
+                  <><Send size={16} /> Send via Gmail</>
                 )}
               </button>
-
-              {status === 'note' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-start gap-3 p-4 bg-[#111111] border border-[#f59e0b]/30"
-                >
-                  <AlertCircle size={14} className="text-[#f59e0b] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-mono text-[10px] text-[#f59e0b] tracking-wide mb-1">Form Not Yet Connected</p>
-                    <p className="font-mono text-[10px] text-[#555] tracking-wide">
-                      Please configure EmailJS following the README instructions, then this form will send real messages.
-                      You can also reach me directly via email: <span className="text-[#F5F5F5]">{personal.socials.email}</span>
-                    </p>
-                  </div>
-                </motion.div>
-              )}
             </form>
           </motion.div>
 
@@ -205,7 +204,7 @@ export default function Contact() {
             <div>
               <div className="flex items-center gap-3 mb-5">
                 <MessageSquare size={14} className="text-[#FF3030]" />
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#555] uppercase">Get in touch</span>
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#555] uppercase">Direct Channels</span>
               </div>
               <div className="space-y-3">
                 {socials.map((s, i) => {
@@ -214,7 +213,7 @@ export default function Contact() {
                     <motion.a
                       key={s.label}
                       href={s.href}
-                      target={s.label !== 'Email' ? '_blank' : undefined}
+                      target={s.label !== 'Call' ? '_blank' : undefined}
                       rel="noopener noreferrer"
                       initial={{ opacity: 0, x: 20 }}
                       animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -237,7 +236,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Response time note */}
+            {/* Availability note */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
@@ -245,7 +244,7 @@ export default function Contact() {
               className="p-5 bg-[#111111] border border-[#292929]"
             >
               <p className="font-mono text-[10px] text-[#444] leading-relaxed tracking-wide">
-                I'm a CS Engineering student actively exploring opportunities for collaboration, learning, and interesting engineering challenges. Feel free to reach out about projects, internships or just to say hello.
+                Available for internships, entry-level software/AI roles, and collaborative projects. Fastest response via WhatsApp or Gmail.
               </p>
             </motion.div>
           </motion.div>

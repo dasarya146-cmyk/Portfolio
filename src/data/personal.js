@@ -6,7 +6,7 @@ export const personal = {
   name: "Aryasmruti Das",
   brandName: "ARYA",
   fullBrandName: "ARYASMRUTI DAS",
-  
+
   roles: [
     "AI/ML DEVELOPER",
     "COMPUTER VISION ENTHUSIAST",
@@ -15,8 +15,8 @@ export const personal = {
   ],
 
   tagline: "Turning complex ideas into intelligent digital experiences.",
-  
-  bio: "I'm a Computer Science Engineering student passionate about building intelligent applications and solving real-world challenges through technology. My journey revolves around programming, artificial intelligence, computer vision, software development and exploring emerging technologies. I enjoy experimenting with new ideas, building practical projects and continuously improving my engineering skills.",
+
+  bio: "I'm a Computer Science Engineering undergraduate at GITAM, Bhubaneswar with certified expertise in Data Science (Oracle), Data Analytics, and AI automation. My journey revolves around programming, artificial intelligence, computer vision, and full-stack software engineering.\n\nWith hands-on internship experience across AI/ML, Data Science, and Core Java, I enjoy building predictive models, managing databases, and translating complex ideas into practical real-world solutions.",
 
   intro: "I build intelligent systems and innovative software solutions that connect artificial intelligence with real-world problems. My interests include computer vision, machine learning, intelligent automation, and full-stack software engineering.",
 
@@ -25,40 +25,41 @@ export const personal = {
   philosophy: "Curiosity drives innovation. I believe the best way to understand technology is to build something with it.",
 
   location: "Bhubaneswar, India",
+  phone: "+91 6370326818",
 
   college: "Gandhi Institute of Technology and Management (GITAM), Bhubaneswar",
   degree: "B.Tech — Computer Science and Engineering",
   startYear: "2023",
-  graduationYear: "2027", // Update when confirmed
-  cgpa: "", // Fill in your actual CGPA
+  graduationYear: "2027",
+  cgpa: "7.8 / 10 (till 7th Sem)",
 
   // ============================================================
-  // SOCIAL LINKS — Replace with your actual URLs
+  // SOCIAL LINKS
   // ============================================================
   socials: {
-    github: "https://github.com/aryasmruti", // Update
-    linkedin: "https://linkedin.com/in/aryasmruti", // Update
-    email: "aryasmruti@email.com", // Update with your actual email
-    instagram: "https://instagram.com/aryasmruti", // Update
+    github: "https://github.com/dasarya146-cmyk",
+    linkedin: "https://www.linkedin.com/in/arya-das-b1781a2b0",
+    email: "dasarya146@gmail.com",
+    instagram: "https://instagram.com/mrperfect.005",
   },
 
   // ============================================================
-  // STATISTICS — Only use real, verifiable numbers
+  // STATISTICS — Real, verifiable numbers
   // ============================================================
   stats: [
-    { label: "Projects Built", value: "7+", note: "Including planned & in-progress" },
-    { label: "Technologies Explored", value: "20+", note: "Languages, frameworks & tools" },
-    { label: "Certifications", value: "5+", note: "Professional certifications" },
-    { label: "Years of Learning", value: "2+", note: "Active development journey" },
+    { label: "Completed Projects", value: "2", note: "NetraGuard & SmartAttend" },
+    { label: "Internships", value: "3", note: "AI/ML, Java & Data Science" },
+    { label: "Certifications", value: "13", note: "Oracle, Microsoft, Tata & more" },
+    { label: "CGPA (7th Sem)", value: "7.8", note: "GITAM Bhubaneswar" },
   ],
 
   interests: [
     "Computer Vision",
     "Machine Learning",
-    "Intelligent Automation",
+    "Data Science & Analytics",
+    "AI Automation",
     "Full-Stack Development",
-    "AI Research",
-    "Open Source",
+    "Intelligent Systems",
   ],
 
   availableForWork: true,

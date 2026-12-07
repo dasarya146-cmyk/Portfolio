@@ -1,32 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { MapPin, ArrowDown, ExternalLink, ChevronRight } from 'lucide-react';
+import { MapPin, ArrowDown, ChevronRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { personal } from '../data/personal';
-
-// Animated counter for numbers
-function CountUp({ target, duration = 2000 }) {
-  const [count, setCount] = useState(0);
-  const numeric = parseInt(target);
-  const suffix = target.replace(/[0-9]/g, '');
-
-  useEffect(() => {
-    let start = 0;
-    const step = numeric / (duration / 16);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= numeric) {
-        setCount(numeric);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [numeric, duration]);
-
-  return <>{count}{suffix}</>;
-}
+import profilePhoto from '../assets/profile.jpg';
 
 // Role cycling component
 function RoleCycler({ roles }) {
@@ -57,42 +34,23 @@ function RoleCycler({ roles }) {
   );
 }
 
-// Profile placeholder component
+// Profile photograph component
 function ProfileImage() {
   return (
-    <div className="profile-placeholder w-full h-full rounded-sm relative">
-      {/* Grid overlay */}
+    <div className="w-full h-full rounded-sm relative overflow-hidden bg-[#111111]">
+      <img
+        src={profilePhoto}
+        alt={personal.name}
+        className="w-full h-full object-cover object-top grayscale-[10%] contrast-[1.04]"
+      />
+      {/* Subtle dark-red atmospheric vignette */}
       <div
-        className="absolute inset-0 opacity-10"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,48,48,0.3) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,48,48,0.3) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px',
+          background:
+            'linear-gradient(180deg, rgba(8,8,8,0.05) 0%, rgba(8,8,8,0.2) 70%, rgba(8,8,8,0.75) 100%)',
         }}
       />
-      {/* Center content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full gap-4 text-center p-6">
-        {/* Silhouette */}
-        <div className="relative">
-          <div className="w-24 h-24 rounded-full bg-[#1a1a1a] border border-[#333] flex items-center justify-center">
-            <svg viewBox="0 0 80 80" className="w-16 h-16 text-[#333]" fill="currentColor">
-              <circle cx="40" cy="28" r="16" />
-              <ellipse cx="40" cy="68" rx="28" ry="18" />
-            </svg>
-          </div>
-          <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#FF3030] rounded-full" />
-        </div>
-        <div className="space-y-1">
-          <p className="font-mono text-[10px] tracking-[0.2em] text-[#444] uppercase">
-            Replace with your photo
-          </p>
-          <p className="font-mono text-[9px] text-[#333] tracking-wider">
-            /src/assets/profile.jpg
-          </p>
-        </div>
-      </div>
       {/* Corner accents */}
       <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-[#FF3030]" />
       <div className="absolute top-3 right-3 w-5 h-5 border-t border-r border-[#FF3030]" />
@@ -320,8 +278,8 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 1.0 }}
               className="absolute -bottom-4 -left-4 bg-[#111111] border border-[#292929] p-4 red-glow-sm"
             >
-              <div className="font-mono text-[10px] text-[#555] tracking-widest uppercase mb-1">Projects Built</div>
-              <div className="font-sora font-bold text-2xl text-[#F5F5F5]">7+</div>
+              <div className="font-mono text-[10px] text-[#555] tracking-widest uppercase mb-1">Internships</div>
+              <div className="font-sora font-bold text-2xl text-[#F5F5F5]">3</div>
             </motion.div>
 
             <motion.div
@@ -330,8 +288,8 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 1.1 }}
               className="absolute -top-4 -right-4 bg-[#111111] border border-[#292929] p-4 red-glow-sm"
             >
-              <div className="font-mono text-[10px] text-[#555] tracking-widest uppercase mb-1">Tech Stack</div>
-              <div className="font-sora font-bold text-2xl text-[#FF3030]">20+</div>
+              <div className="font-mono text-[10px] text-[#555] tracking-widest uppercase mb-1">Certifications</div>
+              <div className="font-sora font-bold text-2xl text-[#FF3030]">13</div>
             </motion.div>
           </motion.div>
         </div>

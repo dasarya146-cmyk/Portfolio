@@ -2,11 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { GraduationCap, MapPin, Zap, Heart } from 'lucide-react';
 import { personal } from '../data/personal';
+import profilePhoto from '../assets/stylish.jpg';
 
-function CountUp({ target, duration = 2000, started }) {
+function CountUp({ target, duration = 1600, started }) {
   const [count, setCount] = useState(0);
-  const numeric = parseInt(target);
-  const suffix = target.replace(/[0-9]/g, '');
+  const match = String(target).match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const numeric = match ? parseFloat(match[1]) : 0;
+  const decimals = match && match[1].includes('.') ? match[1].split('.')[1].length : 0;
+  const suffix = match ? match[2] : '';
 
   useEffect(() => {
     if (!started) return;
@@ -14,13 +17,18 @@ function CountUp({ target, duration = 2000, started }) {
     const step = numeric / (duration / 16);
     const timer = setInterval(() => {
       start += step;
-      if (start >= numeric) { setCount(numeric); clearInterval(timer); }
-      else setCount(Math.floor(start));
+      if (start >= numeric) {
+        setCount(numeric);
+        clearInterval(timer);
+      } else {
+        setCount(start);
+      }
     }, 16);
     return () => clearInterval(timer);
   }, [numeric, duration, started]);
 
-  return <>{count}{suffix}</>;
+  const formatted = decimals > 0 ? count.toFixed(decimals) : Math.floor(count);
+  return <>{formatted}{suffix}</>;
 }
 
 function SectionLabel({ children }) {
@@ -134,8 +142,38 @@ export default function About() {
             </motion.div>
           </div>
 
-          {/* Right: Education + Stats */}
+          {/* Right: Photo + Education + Stats */}
           <div className="space-y-8">
+            {/* Compact portrait */}
+            <motion.div
+              custom={1}
+              initial="hidden"
+              animate={isInView ? 'show' : 'hidden'}
+              variants={fadeUp}
+              className="relative overflow-hidden border border-[#292929] bg-[#0d0d0d] aspect-[3/4] max-h-[460px] w-full group"
+            >
+              <img
+                src={profilePhoto}
+                alt={personal.name}
+                loading="lazy"
+                className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: 'linear-gradient(180deg, transparent 40%, rgba(8,8,8,0.85) 100%)',
+                }}
+              />
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#F5F5F5] uppercase">
+                  {personal.name}
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.15em] text-[#FF3030] uppercase">
+                  GITAM, BBSR
+                </span>
+              </div>
+            </motion.div>
+
             {/* Education card */}
             <motion.div
               custom={2}

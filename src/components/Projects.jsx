@@ -3,6 +3,7 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ExternalLink, ArrowUpRight, ChevronDown, ChevronUp, Layers } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import { projects } from '../data/projects';
+import { personal } from '../data/personal';
 import { techColors } from '../data/skills';
 
 function StatusBadge({ status }) {
@@ -47,39 +48,41 @@ function ProjectCard({ project, index, featured }) {
         featured ? 'col-span-1 md:col-span-2 lg:col-span-1' : ''
       }`}
     >
-      {/* Project thumbnail / placeholder */}
-      <div className={`relative overflow-hidden bg-[#0d0d0d] border-b border-[#292929] ${featured ? 'h-48 md:h-56' : 'h-40'}`}>
-        {/* Grid pattern placeholder */}
+      {/* Project thumbnail */}
+      <div className={`relative overflow-hidden bg-[#0d0d0d] border-b border-[#292929] ${featured ? 'h-48 md:h-56' : 'h-44'}`}>
+        {project.thumbnail ? (
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-12 h-12 border border-[#292929] flex items-center justify-center group-hover:border-[#FF3030]/30 transition-colors duration-300">
+              <Layers size={20} className="text-[#333] group-hover:text-[#FF3030]/50 transition-colors duration-300" />
+            </div>
+          </div>
+        )}
+        {/* Dark gradient overlay for legibility */}
         <div
-          className="absolute inset-0 opacity-[0.04]"
+          className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,48,48,0.5) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,48,48,0.5) 1px, transparent 1px)
-            `,
-            backgroundSize: '30px 30px',
+            background: 'linear-gradient(180deg, rgba(8,8,8,0.45) 0%, rgba(8,8,8,0.1) 50%, rgba(8,8,8,0.65) 100%)',
           }}
         />
         {/* Category label */}
-        <div className="absolute top-4 left-4">
-          <span className="font-mono text-[9px] tracking-[0.2em] text-[#FF3030]/70 uppercase border border-[#FF3030]/20 px-2 py-1 bg-[#080808]/60">
+        <div className="absolute top-4 left-4 z-10">
+          <span className="font-mono text-[9px] tracking-[0.2em] text-[#FF3030] uppercase border border-[#FF3030]/40 px-2 py-1 bg-[#080808]/80 backdrop-blur-sm">
             {project.category}
           </span>
         </div>
         {/* ID */}
-        <div className="absolute top-4 right-4">
-          <span className="font-sora font-bold text-4xl text-[#1a1a1a] group-hover:text-[#1f1f1f] transition-colors">
+        <div className="absolute top-3 right-4 z-10">
+          <span className="font-sora font-bold text-3xl text-[#F5F5F5]/20 group-hover:text-[#FF3030]/40 transition-colors">
             {project.id}
           </span>
         </div>
-        {/* Center icon */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-12 h-12 border border-[#292929] flex items-center justify-center group-hover:border-[#FF3030]/30 transition-colors duration-300">
-            <Layers size={20} className="text-[#333] group-hover:text-[#FF3030]/50 transition-colors duration-300" />
-          </div>
-        </div>
-        {/* Hover overlay */}
-        <div className="absolute inset-0 bg-[#FF3030]/3 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
       </div>
 
       {/* Content */}
@@ -262,8 +265,9 @@ export default function Projects() {
         >
           <span className="text-[#FF3030] font-mono text-xs flex-shrink-0 mt-0.5">ℹ</span>
           <p className="font-mono text-xs text-[#555] leading-relaxed tracking-wide">
-            Project status is clearly marked. Only the{' '}
-            <span className="text-[#22c55e]">Driver Drowsiness Detection System</span> is completed.
+            Project status is clearly marked.{' '}
+            <span className="text-[#22c55e]">Driver Drowsiness Detection (NetraGuard)</span> and{' '}
+            <span className="text-[#22c55e]">SmartAttend</span> are completed projects linked to GitHub.
             All other projects are planned concepts and have not yet been built or deployed.
           </p>
         </motion.div>
@@ -291,7 +295,7 @@ export default function Projects() {
             More projects coming soon. Each planned project represents a real direction of interest.
           </p>
           <a
-            href={`https://github.com/aryasmruti`}
+            href={personal.socials.github}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary text-xs py-2.5"

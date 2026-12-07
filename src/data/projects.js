@@ -2,6 +2,14 @@
 // PROJECTS DATA — Edit to add/update/remove projects
 // ============================================================
 
+import drowsinessImg from "../assets/projects/drowsiness.jpg";
+import roadSafetyImg from "../assets/projects/road-safety.jpg";
+import codeIntelImg from "../assets/projects/code-intel.svg";
+import docIntelImg from "../assets/projects/doc-intel.jpg";
+import jarvisImg from "../assets/projects/jarvis.jpg";
+import cybersecurityImg from "../assets/projects/cybersecurity.jpg";
+import smartCampusImg from "../assets/projects/smart-campus.jpg";
+
 export const projects = [
   {
     id: "01",
@@ -26,9 +34,35 @@ export const projects = [
       "Real-time video processing",
     ],
     tech: ["Python", "OpenCV", "MediaPipe", "NumPy", "Pandas"],
-    github: "https://github.com/aryasmruti/drowsiness-detection", // Update
+    github: "https://github.com/dasarya146-cmyk/netraguard",
     demo: null,
-    thumbnail: null, // Replace with actual project image path
+    thumbnail: drowsinessImg,
+    color: "#FF3030",
+  },
+  {
+    id: "02",
+    title: "SmartAttend — Smart Geo Attendance Platform",
+    shortTitle: "SmartAttend",
+    slug: "smart-attend",
+    status: "completed",
+    featured: true,
+    year: "2026",
+    category: "Full-Stack / AI",
+    description:
+      "A multi-college Smart Geo Attendance System featuring dynamic campus geofencing, browser-based AI face verification (face-api.js), Google OAuth, and an admin analytics dashboard.",
+    longDescription:
+      "Built from scratch with Next.js 14, Tailwind CSS, MongoDB Atlas, and NextAuth.js. Uses 128-D face descriptors via face-api.js in the browser alongside campus geolocation radius checks for secure attendance verification.",
+    features: [
+      "Multi-college registration & management",
+      "Dynamic geolocation radius & attendance window",
+      "Browser-based AI face verification (face-api.js)",
+      "Google OAuth authentication (NextAuth.js)",
+      "Admin analytics dashboard & CSV exports",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "face-api.js", "NextAuth.js"],
+    github: "https://github.com/dasarya146-cmyk/SmartAttend",
+    demo: "https://smart-attend-ebon.vercel.app",
+    thumbnail: smartCampusImg,
     color: "#FF3030",
   },
   {
@@ -57,7 +91,7 @@ export const projects = [
     tech: ["Python", "YOLO", "OpenCV", "PyTorch", "FastAPI", "React", "MongoDB"],
     github: null,
     demo: null,
-    thumbnail: null,
+    thumbnail: roadSafetyImg,
     color: "#FF3030",
   },
   {
@@ -86,7 +120,7 @@ export const projects = [
     tech: ["Python", "FastAPI", "React", "LLM APIs", "GitHub API", "PostgreSQL"],
     github: null,
     demo: null,
-    thumbnail: null,
+    thumbnail: codeIntelImg,
     color: "#FF3030",
   },
   {
@@ -115,7 +149,7 @@ export const projects = [
     tech: ["Python", "FastAPI", "React", "OCR", "Vector DB", "LLM APIs"],
     github: null,
     demo: null,
-    thumbnail: null,
+    thumbnail: docIntelImg,
     color: "#FF3030",
   },
   {
@@ -145,7 +179,7 @@ export const projects = [
     tech: ["Python", "FastAPI", "React", "LLM APIs", "Speech Recognition", "AI Agent Frameworks"],
     github: null,
     demo: null,
-    thumbnail: null,
+    thumbnail: jarvisImg,
     color: "#FF3030",
   },
   {
@@ -173,7 +207,7 @@ export const projects = [
     tech: ["Python", "Scikit-learn", "Pandas", "Scapy", "FastAPI", "React", "PostgreSQL"],
     github: null,
     demo: null,
-    thumbnail: null,
+    thumbnail: cybersecurityImg,
     color: "#FF3030",
   },
   {
@@ -202,7 +236,7 @@ export const projects = [
     tech: ["Python", "React", "Three.js", "FastAPI", "MongoDB", "WebSockets"],
     github: null,
     demo: null,
-    thumbnail: null,
+    thumbnail: smartCampusImg,
     color: "#FF3030",
   },
 ];
