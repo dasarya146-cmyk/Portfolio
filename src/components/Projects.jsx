@@ -266,8 +266,9 @@ export default function Projects() {
           <span className="text-[#FF3030] font-mono text-xs flex-shrink-0 mt-0.5">ℹ</span>
           <p className="font-mono text-xs text-[#555] leading-relaxed tracking-wide">
             Project status is clearly marked.{' '}
-            <span className="text-[#22c55e]">Driver Drowsiness Detection (NetraGuard)</span> and{' '}
-            <span className="text-[#22c55e]">SmartAttend</span> are completed projects linked to GitHub.
+            <span className="text-[#22c55e]">Driver Drowsiness Detection (NetraGuard)</span>,{' '}
+            <span className="text-[#22c55e]">SmartAttend</span>, and{' '}
+            <span className="text-[#22c55e]">JARVIS AI</span> are completed projects linked to GitHub.
             All other projects are planned concepts and have not yet been built or deployed.
           </p>
         </motion.div>
