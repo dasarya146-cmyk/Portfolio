@@ -9,6 +9,8 @@ import certScrimbaVibeImg from "../assets/certificates/cert_08_87c4f467.jpg";
 import certStpDcaImg from "../assets/certificates/cert_09_e63b0880.jpg";
 import certOracleDsImg from "../assets/certificates/cert_10_47cec0c8.jpg";
 import certTataGenAiImg from "../assets/certificates/cert_11_4c4ba9d0.jpg";
+import certYbiCloudImg from "../assets/certificates/cert_12_02a4a791.jpg";
+import certYbiDsAimlImg from "../assets/certificates/cert_13_7b69906a.jpg";
 
 // ============================================================
 // EXPERIENCE & EDUCATION DATA
@@ -259,6 +261,7 @@ export const certifications = [
     credentialId: "1A733VQWJ0O4P",
     highlight: "1-Month Internship",
     credentialUrl: "",
+    image: certYbiCloudImg,
   },
   {
     id: "cert-ybi-ds-aiml",
@@ -269,6 +272,7 @@ export const certifications = [
     credentialId: "9PKMGN3U2VSW7",
     highlight: "2-Week Internship",
     credentialUrl: "",
+    image: certYbiDsAimlImg,
   },
   {
     id: "cert-stp-excel",
