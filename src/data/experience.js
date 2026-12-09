@@ -1,3 +1,15 @@
+import certGlucianImg from "../assets/certificates/cert_01_0bcd8621.jpg";
+import certTataCyberImg from "../assets/certificates/cert_02_21cd1094.jpg";
+import certNielitDroneImg from "../assets/certificates/cert_03_2e1a58cd.jpg";
+import certGoogleGenAiImg from "../assets/certificates/cert_04_83b1cb3c.jpg";
+import certYbiAiImg from "../assets/certificates/cert_05_1e264204.jpg";
+import certReliancePyImg from "../assets/certificates/cert_06_4da8df4b.jpg";
+import certMsCopilotImg from "../assets/certificates/cert_07_854a5cc5.jpg";
+import certScrimbaVibeImg from "../assets/certificates/cert_08_87c4f467.jpg";
+import certStpDcaImg from "../assets/certificates/cert_09_e63b0880.jpg";
+import certOracleDsImg from "../assets/certificates/cert_10_47cec0c8.jpg";
+import certTataGenAiImg from "../assets/certificates/cert_11_4c4ba9d0.jpg";
+
 // ============================================================
 // EXPERIENCE & EDUCATION DATA
 // ============================================================
@@ -116,6 +128,7 @@ export const certifications = [
     credentialId: "321849474OCI25DSOCP",
     highlight: "Valid until Aug 21, 2027",
     credentialUrl: "",
+    image: certOracleDsImg,
   },
   {
     id: "cert-scrimba-vibe",
@@ -126,6 +139,7 @@ export const certifications = [
     credentialId: "08PW2W66RQEH",
     highlight: "Course Certificate",
     credentialUrl: "https://coursera.org/verify/08PW2W66RQEH",
+    image: certScrimbaVibeImg,
   },
   {
     id: "cert-ms-copilot",
@@ -136,6 +150,7 @@ export const certifications = [
     credentialId: "ELQWHKIZBA1U",
     highlight: "Course Certificate",
     credentialUrl: "https://coursera.org/verify/ELQWHKIZBA1U",
+    image: certMsCopilotImg,
   },
   {
     id: "cert-nielit-drone",
@@ -146,6 +161,7 @@ export const certifications = [
     credentialId: "25-26/PT/055/6127",
     highlight: "Grade 'S' (86/100) · 40 hrs",
     credentialUrl: "",
+    image: certNielitDroneImg,
   },
   {
     id: "cert-google-genai",
@@ -156,6 +172,7 @@ export const certifications = [
     credentialId: "8841485",
     highlight: "Certificate of Completion",
     credentialUrl: "",
+    image: certGoogleGenAiImg,
   },
   {
     id: "cert-tata-genai",
@@ -166,6 +183,7 @@ export const certifications = [
     credentialId: "PkzkMEmGzqCcyPTbN",
     highlight: "Job Simulation",
     credentialUrl: "",
+    image: certTataGenAiImg,
   },
   {
     id: "cert-tata-cyber",
@@ -176,6 +194,7 @@ export const certifications = [
     credentialId: "Gvjr5prk685qAH5KAW",
     highlight: "IAM & Security Simulation",
     credentialUrl: "",
+    image: certTataCyberImg,
   },
   {
     id: "cert-reliance-py",
@@ -186,6 +205,7 @@ export const certifications = [
     credentialId: "RFSA000278905",
     highlight: "Certificate of Completion",
     credentialUrl: "",
+    image: certReliancePyImg,
   },
   {
     id: "cert-ybi-ai",
@@ -196,6 +216,7 @@ export const certifications = [
     credentialId: "B9DYAJBG80E8Q",
     highlight: "2-Week Internship",
     credentialUrl: "",
+    image: certYbiAiImg,
   },
   {
     id: "cert-glucian-java",
@@ -206,6 +227,7 @@ export const certifications = [
     credentialId: "",
     highlight: "01 Jun – 30 Jun 2024",
     credentialUrl: "",
+    image: certGlucianImg,
   },
   {
     id: "cert-stp-dca",
@@ -216,6 +238,7 @@ export const certifications = [
     credentialId: "Diploma No. 167419",
     highlight: "Grade 'A' · 6 Months",
     credentialUrl: "",
+    image: certStpDcaImg,
   },
   {
     id: "cert-deloitte",
