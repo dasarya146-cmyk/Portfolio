@@ -36,7 +36,7 @@ export const projects = [
     ],
     tech: ["Python", "OpenCV", "MediaPipe", "NumPy", "Pandas"],
     github: "https://github.com/dasarya146-cmyk/netraguard",
-    demo: null,
+    demo: "https://netraguardbyarya.streamlit.app/",
     thumbnail: drowsinessImg,
     color: "#FF3030",
   },
