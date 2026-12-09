@@ -28,9 +28,9 @@ const experiments = [
   {
     id: 4,
     icon: Sparkles,
-    title: "Full-Stack Experiments",
-    description: "Building small full-stack applications to understand how AI-powered backends and modern React frontends work together.",
-    tags: ["React", "FastAPI", "MongoDB"],
+    title: "Vibe Coding & Rapid Prototyping",
+    description: "Leveraging AI-native workflows with Cursor AI, GitHub Copilot, and Google Antigravity to rapidly architect, iterate, and deploy full-stack products from concept to production.",
+    tags: ["Vibe Coding", "Cursor AI", "GitHub Copilot", "Next.js"],
   },
 ];
 
@@ -52,7 +52,7 @@ export default function Beyond() {
           className="mb-16 md:mb-20"
         >
           <div className="flex items-center gap-4 mb-6">
-            <span className="section-label">05 — Beyond</span>
+            <span className="section-label">06 — Beyond</span>
             <div className="flex-1 h-px bg-[#292929] max-w-[80px]" />
           </div>
           <div className="overflow-hidden">

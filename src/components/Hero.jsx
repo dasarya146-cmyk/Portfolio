@@ -289,7 +289,7 @@ export default function Hero() {
               className="absolute -top-4 -right-4 bg-[#111111] border border-[#292929] p-4 red-glow-sm"
             >
               <div className="font-mono text-[10px] text-[#555] tracking-widest uppercase mb-1">Certifications</div>
-              <div className="font-sora font-bold text-2xl text-[#FF3030]">13</div>
+              <div className="font-sora font-bold text-2xl text-[#FF3030]">15+</div>
             </motion.div>
           </motion.div>
         </div>

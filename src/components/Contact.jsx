@@ -70,7 +70,7 @@ export default function Contact() {
           className="mb-16 md:mb-20"
         >
           <div className="flex items-center gap-4 mb-6">
-            <span className="section-label">06 — Contact</span>
+            <span className="section-label">07 — Contact</span>
             <div className="flex-1 h-px bg-[#292929] max-w-[80px]" />
           </div>
           <div className="overflow-hidden">

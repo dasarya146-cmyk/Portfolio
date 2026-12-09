@@ -6,6 +6,7 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import SalesExperience from './components/SalesExperience';
+import Certifications from './components/Certifications';
 import Beyond from './components/Beyond';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -36,6 +37,7 @@ function App() {
         <Skills />
         <Experience />
         <SalesExperience />
+        <Certifications />
         <Beyond />
         <Contact />
       </main>

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { GraduationCap, Award, Briefcase, ExternalLink, Calendar, MapPin } from 'lucide-react';
-import { education, certifications, experience } from '../data/experience';
+import { GraduationCap, Briefcase, Calendar, MapPin } from 'lucide-react';
+import { education, experience } from '../data/experience';
 
 function TimelineDot() {
   return (
@@ -133,45 +133,9 @@ function ExperienceCard({ item, index, inView }) {
   );
 }
 
-function CertCard({ cert, index, inView }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="bg-[#111111] border border-[#292929] p-5 card-hover group"
-    >
-      <div className="flex items-start gap-3">
-        <div className="w-8 h-8 bg-[#FF3030]/10 border border-[#FF3030]/20 flex items-center justify-center flex-shrink-0">
-          <Award size={14} className="text-[#FF3030]" />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h4 className="font-grotesk font-medium text-sm text-[#F5F5F5] mb-1 leading-snug group-hover:text-white transition-colors">
-            {cert.name}
-          </h4>
-          {cert.issuer && <p className="font-mono text-[10px] text-[#555] tracking-wide">{cert.issuer}</p>}
-          {cert.year && <p className="font-mono text-[10px] text-[#444] mt-1">{cert.year}</p>}
-          {cert.credentialUrl && (
-            <a
-              href={cert.credentialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[9px] text-[#FF3030] mt-2 hover:underline"
-            >
-              Verify <ExternalLink size={9} />
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Experience() {
   const ref = useRef(null);
-  const certsRef = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
-  const certsInView = useInView(certsRef, { once: true, margin: '-80px' });
 
   return (
     <section id="experience" className="relative py-24 md:py-32 bg-[#0a0a0a]" ref={ref}>
@@ -212,33 +176,27 @@ export default function Experience() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-16">
-          {/* Timeline */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Internships */}
           <div>
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#555] uppercase mb-8 flex items-center gap-3">
-              <span className="text-[#FF3030]">◆</span> Experience & Education
+              <span className="text-[#FF3030]">◆</span> Technical Internships
             </h3>
 
             {experience.map((item, i) => (
               <ExperienceCard key={item.id} item={item} index={i} inView={inView} />
             ))}
-
-            {education.map((item, i) => (
-              <EducationCard key={item.id} item={item} index={i + experience.length} inView={inView} />
-            ))}
           </div>
 
-          {/* Certifications */}
-          <div ref={certsRef}>
+          {/* Education */}
+          <div>
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#555] uppercase mb-8 flex items-center gap-3">
-              <span className="text-[#FF3030]">◆</span> Certifications ({certifications.length})
+              <span className="text-[#FF3030]">◆</span> Education
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-              {certifications.map((cert, i) => (
-                <CertCard key={cert.id} cert={cert} index={i} inView={certsInView} />
-              ))}
-            </div>
+            {education.map((item, i) => (
+              <EducationCard key={item.id} item={item} index={i} inView={inView} />
+            ))}
           </div>
         </div>
       </div>

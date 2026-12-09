@@ -10,13 +10,14 @@ export const personal = {
   roles: [
     "AI/ML DEVELOPER",
     "COMPUTER VISION ENTHUSIAST",
+    "VIBE CODING BUILDER",
     "SOFTWARE ENGINEER",
     "CS ENGINEERING STUDENT",
   ],
 
   tagline: "Turning complex ideas into intelligent digital experiences.",
 
-  bio: "I'm a Computer Science Engineering undergraduate at GITAM, Bhubaneswar with certified expertise in Data Science (Oracle), Data Analytics, and AI automation. My journey revolves around programming, artificial intelligence, computer vision, and full-stack software engineering.\n\nWith hands-on internship experience across AI/ML, Data Science, and Core Java, I enjoy building predictive models, managing databases, and translating complex ideas into practical real-world solutions.",
+  bio: "I'm a Computer Science Engineering undergraduate at GITAM, Bhubaneswar with certified expertise in Data Science (Oracle), Data Analytics, and Vibe Coding (Cursor AI & GitHub Copilot). My journey revolves around programming, artificial intelligence, computer vision, and full-stack software engineering.\n\nWith hands-on internship experience across AI/ML, Data Science, and Core Java, I combine solid engineering fundamentals with AI-assisted vibe coding workflows to rapidly build and ship real-world products.",
 
   intro: "I build intelligent systems and innovative software solutions that connect artificial intelligence with real-world problems. My interests include computer vision, machine learning, intelligent automation, and full-stack software engineering.",
 
@@ -47,19 +48,19 @@ export const personal = {
   // STATISTICS — Real, verifiable numbers
   // ============================================================
   stats: [
-    { label: "Completed Projects", value: "3", note: "NetraGuard, SmartAttend & Jarvis AI" },
+    { label: "Completed Projects", value: "4", note: "NetraGuard, SmartAttend, Jarvis, CookVu" },
     { label: "Internships", value: "3", note: "AI/ML, Java & Data Science" },
-    { label: "Certifications", value: "13", note: "Oracle, Microsoft, Tata & more" },
+    { label: "Certifications", value: "15+", note: "Oracle, Microsoft, Google Cloud, NIELIT" },
     { label: "CGPA (7th Sem)", value: "7.8", note: "GITAM Bhubaneswar" },
   ],
 
   interests: [
+    "Vibe Coding",
     "Computer Vision",
     "Machine Learning",
     "Data Science & Analytics",
     "AI Automation",
     "Full-Stack Development",
-    "Intelligent Systems",
   ],
 
   availableForWork: true,

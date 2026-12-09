@@ -9,6 +9,7 @@ import docIntelImg from "../assets/projects/doc-intel.jpg";
 import jarvisImg from "../assets/projects/jarvis.jpg";
 import cybersecurityImg from "../assets/projects/cybersecurity.jpg";
 import smartCampusImg from "../assets/projects/smart-campus.jpg";
+import cookvuImg from "../assets/projects/cookvu.jpg";
 
 export const projects = [
   {
@@ -66,7 +67,33 @@ export const projects = [
     color: "#FF3030",
   },
   {
-    id: "02",
+    id: "03",
+    title: "CookVu — Scan. Order. Watch It Cook.",
+    shortTitle: "CookVu",
+    slug: "cookvu",
+    status: "completed",
+    featured: true,
+    year: "2026",
+    category: "Full-Stack / SaaS",
+    description:
+      "A unified mobile-first restaurant & hotel QR dine-in ordering platform syncing Customer QR Menus, a Dark-Mode Staff Kitchen Display (KDS), and an Admin Portal in real time.",
+    longDescription:
+      "Built with Next.js 16, React 19, TypeScript, Tailwind CSS, and Supabase (PostgreSQL + Realtime). Features dietary filters, floating Live Kitchen PiP hygiene feed, 1-tap table actions, real-time 4-step order tracking, smart Google Maps review funnel, and printable Table QR tent cards.",
+    features: [
+      "Customer QR menu with dietary filters & live kitchen PiP",
+      "Real-time 4-step order tracker & 1-tap table requests",
+      "High-contrast dark-mode Staff Kitchen Display (KDS)",
+      "Admin Portal with live stats, menu manager & QR generator",
+      "Supabase PostgreSQL + Realtime sync & SSE fallback",
+    ],
+    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    github: "https://github.com/dasarya146-cmyk/CookVu",
+    demo: "https://cookvu.vercel.app",
+    thumbnail: cookvuImg,
+    color: "#FF3030",
+  },
+  {
+    id: "04",
     title: "AI-Powered Autonomous Road Safety Intelligence System",
     shortTitle: "Road Safety AI",
     slug: "road-safety-ai",
@@ -95,7 +122,7 @@ export const projects = [
     color: "#FF3030",
   },
   {
-    id: "03",
+    id: "05",
     title: "AI-Powered Code Intelligence and Review Platform",
     shortTitle: "Code Intelligence AI",
     slug: "code-intelligence",
@@ -124,7 +151,7 @@ export const projects = [
     color: "#FF3030",
   },
   {
-    id: "04",
+    id: "06",
     title: "Multimodal AI Document Intelligence Platform",
     shortTitle: "Document Intelligence",
     slug: "document-intelligence",
@@ -153,7 +180,7 @@ export const projects = [
     color: "#FF3030",
   },
   {
-    id: "05",
+    id: "07",
     title: "JARVIS — Personal AI Agent and Desktop Assistant",
     shortTitle: "JARVIS AI Agent",
     slug: "jarvis-ai",
@@ -183,7 +210,7 @@ export const projects = [
     color: "#FF3030",
   },
   {
-    id: "06",
+    id: "08",
     title: "AI-Powered Cybersecurity Threat Detection Platform",
     shortTitle: "Threat Detection AI",
     slug: "threat-detection",
@@ -211,7 +238,7 @@ export const projects = [
     color: "#FF3030",
   },
   {
-    id: "07",
+    id: "09",
     title: "Smart Campus Digital Twin",
     shortTitle: "Smart Campus",
     slug: "smart-campus",
