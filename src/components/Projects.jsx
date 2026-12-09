@@ -268,8 +268,9 @@ export default function Projects() {
             Project status is clearly marked.{' '}
             <span className="text-[#22c55e]">NetraGuard</span>,{' '}
             <span className="text-[#22c55e]">SmartAttend</span>,{' '}
-            <span className="text-[#22c55e]">CookVu</span>, and{' '}
-            <span className="text-[#22c55e]">JARVIS AI</span> are completed projects linked to GitHub.
+            <span className="text-[#22c55e]">CookVu</span>,{' '}
+            <span className="text-[#22c55e]">JARVIS AI</span>, and{' '}
+            <span className="text-[#22c55e]">CampusTwin</span> are completed projects linked to GitHub.
             All other projects are planned concepts and have not yet been built or deployed.
           </p>
         </motion.div>

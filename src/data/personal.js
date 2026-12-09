@@ -48,7 +48,7 @@ export const personal = {
   // STATISTICS — Real, verifiable numbers
   // ============================================================
   stats: [
-    { label: "Completed Projects", value: "4", note: "NetraGuard, SmartAttend, Jarvis, CookVu" },
+    { label: "Completed Projects", value: "5", note: "NetraGuard, SmartAttend, CookVu, Jarvis, CampusTwin" },
     { label: "Internships", value: "3", note: "AI/ML, Java & Data Science" },
     { label: "Certifications", value: "15+", note: "Oracle, Microsoft, Google Cloud, NIELIT" },
     { label: "CGPA (7th Sem)", value: "7.8", note: "GITAM Bhubaneswar" },
